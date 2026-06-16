@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Annual Exceedance Probability Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 24px;
+      line-height: 1.5;
+      background: #f7f9fb;
+      color: #1f2933;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    label {
+      display: block;
+      margin-top: 16px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #005f73;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0a9396;
+    }
+
+    #result {
+      margin-top: 22px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #003845;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Annual Exceedance Probability Calculator</h2>
+
+    <p>
+      Annual Exceedance Probability, or AEP, describes the chance that a flood of a certain size
+      will be equalled or exceeded in any given year.
+    </p>
+
+    <label for="aep">Annual exceedance probability (%)</label>
+    <input type="number" id="aep" value="1" min="0" max="100" step="0.1">
+
+    <label for="years">Time period in years</label>
+    <input type="number" id="years" value="30" min="1" step="1">
+
+    <button onclick="calculateRisk()">Calculate</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calculateRisk() {
+      const aepPercent = parseFloat(document.getElementById("aep").value);
+      const years = parseFloat(document.getElementById("years").value);
+
+      if (isNaN(aepPercent) || isNaN(years) || aepPercent < 0 || aepPercent > 100 || years <= 0) {
+        document.getElementById("result").innerHTML = "Please enter valid values.";
+        return;
+      }
+
+      const aep = aepPercent / 100;
+      const cumulativeRisk = 1 - Math.pow(1 - aep, years);
+      const riskPercent = (cumulativeRisk * 100).toFixed(1);
+
+      document.getElementById("result").innerHTML =
+        `A flood with a ${aepPercent}% annual chance has about a ${riskPercent}% chance of occurring at least once over ${years} years.`;
+    }
+
+    calculateRisk();
+  </script>
+</body>
+</html>
